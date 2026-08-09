@@ -1,0 +1,16 @@
+{
+  "list": [
+    {
+      "dt": 1754726400,
+      "main": {"temp": 17.0},
+      "weather": [{"main": "Rain", "description": "light rain"}],
+      "rain": {"3h": 1.2}
+    },
+    {
+      "dt": 1754737200,
+      "main": {"temp": 19.0},
+      "weather": [{"main": "Clouds", "description": "few clouds"}],
+      "rain": {}
+    }
+  ]
+}

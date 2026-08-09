@@ -1,0 +1,16 @@
+{
+  "main": {
+    "temp": 18.5,
+    "humidity": 72
+  },
+  "weather": [
+    {
+      "main": "Clouds",
+      "description": "broken clouds"
+    }
+  ],
+  "wind": {
+    "speed": 3.2
+  },
+  "rain": {}
+}

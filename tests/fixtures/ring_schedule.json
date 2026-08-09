@@ -1,0 +1,50 @@
+{
+  "nordschleife": {
+    "year_schedule": {
+      "2026-08-09": {
+        "status": "opened",
+        "opened": true,
+        "periods": [{"start": "09:00", "end": "19:00"}],
+        "message": {"en": "Touristenfahrten", "de": "Touristenfahrten", "ru": "Туристические заезды"}
+      },
+      "2026-08-10": {
+        "status": "closed",
+        "opened": false,
+        "periods": [],
+        "message": {}
+      },
+      "2026-08-11": {
+        "status": "opened",
+        "opened": true,
+        "exclusion": {
+          "status": "closed",
+          "opened": false,
+          "periods": [],
+          "message": {"en": "Closed for event"}
+        }
+      },
+      "2026-08-12": {
+        "status": "opened",
+        "opened": true,
+        "periods": [{"start": "12:00", "end": "20:00"}],
+        "message": {}
+      }
+    }
+  },
+  "ring_kartbahn": {
+    "year_schedule": {
+      "2026-08-09": {
+        "status": "closed",
+        "opened": false,
+        "periods": [],
+        "message": {}
+      },
+      "2026-08-12": {
+        "status": "opened",
+        "opened": true,
+        "periods": [{"start": "10:00", "end": "18:00"}],
+        "message": {}
+      }
+    }
+  }
+}
