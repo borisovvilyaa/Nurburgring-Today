@@ -70,6 +70,20 @@ async def safe_answer(
         logger.error("Failed to send message: %s", exc)
 
 
+async def safe_answer_html(
+    message: Message, text: str, reply_markup: ReplyKeyboardMarkup
+) -> None:
+    """Send a message with HTML parse mode enabled, required for tg://user profile links."""
+    try:
+        await message.answer(text, reply_markup=reply_markup, parse_mode="HTML")
+    except TelegramRetryAfter as exc:
+        logger.warning("Flood control hit, retrying after %s seconds.", exc.retry_after)
+        await asyncio.sleep(exc.retry_after)
+        await message.answer(text, reply_markup=reply_markup, parse_mode="HTML")
+    except TelegramBadRequest as exc:
+        logger.error("Failed to send message: %s", exc)
+
+
 async def _lang(storage: Storage, chat_id: int, fallback: str = "en") -> str:
     stored = await storage.get_language(chat_id)
     return normalize_lang(stored or fallback)
@@ -77,6 +91,11 @@ async def _lang(storage: Storage, chat_id: int, fallback: str = "en") -> str:
 
 def _is_admin(chat_id: int) -> bool:
     return chat_id in ADMIN_CHAT_IDS
+
+
+def _profile_link(chat_id: int) -> str:
+    """Build a tg://user deep link so tapping the chat_id opens the user's Telegram profile."""
+    return f'<a href="tg://user?id={chat_id}">{chat_id}</a>'
 
 
 @router.message(CommandStart())
@@ -236,14 +255,14 @@ async def handle_admin_users(
             t(
                 lang,
                 "admin_user_row",
-                chat_id=chat_id,
+                chat_id=_profile_link(chat_id),
                 user_lang=user_lang,
                 created_at=created_at,
                 updated_at=updated_at,
                 subs_count=subs_count,
             )
         )
-    await safe_answer(message, "\n".join(lines), main_menu_keyboard(lang))
+    await safe_answer_html(message, "\n".join(lines), main_menu_keyboard(lang))
 
 
 @router.message(Command("admin_user"))
@@ -275,12 +294,12 @@ async def handle_admin_user(
 
     chat_id, user_lang, created_at, updated_at, subscriptions = details
     subs = ", ".join(subscriptions) if subscriptions else t(lang, "admin_no_subs")
-    await safe_answer(
+    await safe_answer_html(
         message,
         t(
             lang,
             "admin_user_details",
-            chat_id=chat_id,
+            chat_id=_profile_link(chat_id),
             user_lang=user_lang,
             created_at=created_at,
             updated_at=updated_at,
