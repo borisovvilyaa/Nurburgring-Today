@@ -10,7 +10,6 @@ load_dotenv()
 BOT_TOKEN: str = os.environ.get("BOT_TOKEN", "")
 RING_PROXY_URL: str = os.environ.get(
     "RING_PROXY_URL",
-    "https://ring-proxy-765054426821.europe-west3.run.app/",
 )
 OPENWEATHER_API_KEY: str = os.environ.get("OPENWEATHER_API_KEY", "")
 LOG_LEVEL: str = os.environ.get("LOG_LEVEL", "INFO")

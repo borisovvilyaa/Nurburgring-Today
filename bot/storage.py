@@ -143,6 +143,93 @@ class Storage:
             rows = await cursor.fetchall()
             return [int(r["chat_id"]) for r in rows]
 
+    async def total_users(self) -> int:
+        async with self._db.execute("SELECT COUNT(*) AS cnt FROM users") as cursor:
+            row = await cursor.fetchone()
+            return int(row["cnt"]) if row else 0
+
+    async def total_subscriptions(self) -> int:
+        async with self._db.execute(
+            "SELECT COUNT(*) AS cnt FROM subscriptions"
+        ) as cursor:
+            row = await cursor.fetchone()
+            return int(row["cnt"]) if row else 0
+
+    async def total_subscribers_for_track(self, track_key: str) -> int:
+        async with self._db.execute(
+            "SELECT COUNT(*) AS cnt FROM subscriptions WHERE track_key = ?",
+            (track_key,),
+        ) as cursor:
+            row = await cursor.fetchone()
+            return int(row["cnt"]) if row else 0
+
+    async def recent_users(
+        self, limit: int = 20
+    ) -> list[tuple[int, str, str, str, int]]:
+        safe_limit = max(1, min(limit, 100))
+        async with self._db.execute(
+            """
+            SELECT
+                u.chat_id,
+                u.language,
+                u.created_at,
+                u.updated_at,
+                COUNT(s.track_key) AS subs_count
+            FROM users u
+            LEFT JOIN subscriptions s ON s.chat_id = u.chat_id
+            GROUP BY u.chat_id, u.language, u.created_at, u.updated_at
+            ORDER BY u.updated_at DESC
+            LIMIT ?
+            """,
+            (safe_limit,),
+        ) as cursor:
+            rows = await cursor.fetchall()
+            return [
+                (
+                    int(r["chat_id"]),
+                    str(r["language"]),
+                    str(r["created_at"]),
+                    str(r["updated_at"]),
+                    int(r["subs_count"]),
+                )
+                for r in rows
+            ]
+
+    async def user_details(
+        self, chat_id: int
+    ) -> tuple[int, str, str, str, list[str]] | None:
+        async with self._db.execute(
+            """
+            SELECT chat_id, language, created_at, updated_at
+            FROM users
+            WHERE chat_id = ?
+            """,
+            (chat_id,),
+        ) as cursor:
+            user_row = await cursor.fetchone()
+
+        if user_row is None:
+            return None
+
+        async with self._db.execute(
+            """
+            SELECT track_key
+            FROM subscriptions
+            WHERE chat_id = ?
+            ORDER BY track_key
+            """,
+            (chat_id,),
+        ) as cursor:
+            sub_rows = await cursor.fetchall()
+
+        return (
+            int(user_row["chat_id"]),
+            str(user_row["language"]),
+            str(user_row["created_at"]),
+            str(user_row["updated_at"]),
+            [str(r["track_key"]) for r in sub_rows],
+        )
+
     async def get_track_state(self, track_key: str) -> TrackState | None:
         async with self._db.execute(
             "SELECT track_key, opened, status, periods_json FROM track_state WHERE track_key = ?",

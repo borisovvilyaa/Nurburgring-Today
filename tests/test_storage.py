@@ -16,9 +16,25 @@ async def test_storage_users_and_subscriptions(tmp_path) -> None:
         assert await storage.get_language(111) == "ru"
 
         await storage.subscribe(111, "nordschleife")
+        await storage.subscribe(111, "ring_kartbahn")
         assert await storage.is_subscribed(111, "nordschleife") is True
         subs = await storage.list_subscribers("nordschleife")
         assert subs == [(111, "ru")]
+        assert await storage.total_users() == 1
+        assert await storage.total_subscriptions() == 2
+        assert await storage.total_subscribers_for_track("nordschleife") == 1
+        assert await storage.total_subscribers_for_track("ring_kartbahn") == 1
+
+        details = await storage.user_details(111)
+        assert details is not None
+        assert details[0] == 111
+        assert details[1] == "ru"
+        assert details[4] == ["nordschleife", "ring_kartbahn"]
+
+        recent = await storage.recent_users(limit=5)
+        assert len(recent) == 1
+        assert recent[0][0] == 111
+        assert recent[0][4] == 2
 
         await storage.unsubscribe(111, "nordschleife")
         assert await storage.is_subscribed(111, "nordschleife") is False

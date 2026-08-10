@@ -124,6 +124,40 @@ CATALOGS: dict[str, dict[str, str]] = {
         "broadcast_denied": "⛔ Not authorized.",
         "broadcast_done": "✅ Broadcast sent to {ok} chats ({fail} failed).",
         "broadcast_empty": "No known users to broadcast to.",
+        "admin_help": (
+            "🛠 <b>Admin panel</b>\n"
+            f"{DIVIDER}\n"
+            "/admin_stats — bot usage stats\n"
+            "/admin_users [limit] — recent users (default: 20, max: 100)\n"
+            "/admin_user &lt;chat_id&gt; — details for a specific user\n"
+            "/broadcast &lt;message&gt; — send to all known users"
+        ),
+        "admin_stats": (
+            "📊 <b>Admin stats</b>\n"
+            "Users: <b>{users}</b>\n"
+            "Subscriptions total: <b>{subs_total}</b>\n"
+            "Nordschleife subscribers: <b>{nord_subs}</b>\n"
+            "GP-Strecke subscribers: <b>{gp_subs}</b>"
+        ),
+        "admin_users_usage": "Usage: /admin_users [limit]",
+        "admin_user_usage": "Usage: /admin_user &lt;chat_id&gt;",
+        "admin_no_users": "No users found.",
+        "admin_users_title": "👥 <b>Recent users (last {limit})</b>",
+        "admin_user_row": (
+            "• <code>{chat_id}</code> | lang: <b>{user_lang}</b> | subs: <b>{subs_count}</b>\n"
+            "  created: {created_at}\n"
+            "  updated: {updated_at}"
+        ),
+        "admin_user_not_found": "User not found.",
+        "admin_no_subs": "none",
+        "admin_user_details": (
+            "👤 <b>User details</b>\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "Language: <b>{user_lang}</b>\n"
+            "Created: {created_at}\n"
+            "Updated: {updated_at}\n"
+            "Subscriptions: {subscriptions}"
+        ),
         "placeholder": "Choose an option…",
         "lang_en": "English",
         "lang_ru": "Русский",
@@ -204,6 +238,40 @@ CATALOGS: dict[str, dict[str, str]] = {
         "broadcast_denied": "⛔ Нет доступа.",
         "broadcast_done": "✅ Рассылка: {ok} ок, {fail} ошибок.",
         "broadcast_empty": "Нет известных пользователей.",
+        "admin_help": (
+            "🛠 <b>Админка</b>\n"
+            f"{DIVIDER}\n"
+            "/admin_stats — статистика бота\n"
+            "/admin_users [limit] — последние пользователи (по умолчанию: 20, максимум: 100)\n"
+            "/admin_user &lt;chat_id&gt; — детали по конкретному пользователю\n"
+            "/broadcast &lt;сообщение&gt; — рассылка всем известным пользователям"
+        ),
+        "admin_stats": (
+            "📊 <b>Статистика админки</b>\n"
+            "Пользователей: <b>{users}</b>\n"
+            "Подписок всего: <b>{subs_total}</b>\n"
+            "Подписано на Nordschleife: <b>{nord_subs}</b>\n"
+            "Подписано на GP-Strecke: <b>{gp_subs}</b>"
+        ),
+        "admin_users_usage": "Использование: /admin_users [limit]",
+        "admin_user_usage": "Использование: /admin_user &lt;chat_id&gt;",
+        "admin_no_users": "Пользователи не найдены.",
+        "admin_users_title": "👥 <b>Последние пользователи (последние {limit})</b>",
+        "admin_user_row": (
+            "• <code>{chat_id}</code> | язык: <b>{user_lang}</b> | подписки: <b>{subs_count}</b>\n"
+            "  создан: {created_at}\n"
+            "  обновлён: {updated_at}"
+        ),
+        "admin_user_not_found": "Пользователь не найден.",
+        "admin_no_subs": "нет",
+        "admin_user_details": (
+            "👤 <b>Карточка пользователя</b>\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "Язык: <b>{user_lang}</b>\n"
+            "Создан: {created_at}\n"
+            "Обновлён: {updated_at}\n"
+            "Подписки: {subscriptions}"
+        ),
         "placeholder": "Выберите действие…",
         "lang_en": "English",
         "lang_ru": "Русский",
@@ -284,6 +352,40 @@ CATALOGS: dict[str, dict[str, str]] = {
         "broadcast_denied": "⛔ Немає доступу.",
         "broadcast_done": "✅ Розсилка: {ok} ок, {fail} помилок.",
         "broadcast_empty": "Немає відомих користувачів.",
+        "admin_help": (
+            "🛠 <b>Адмін-панель</b>\n"
+            f"{DIVIDER}\n"
+            "/admin_stats — статистика бота\n"
+            "/admin_users [limit] — останні користувачі (типово: 20, максимум: 100)\n"
+            "/admin_user &lt;chat_id&gt; — деталі конкретного користувача\n"
+            "/broadcast &lt;повідомлення&gt; — розсилка всім відомим користувачам"
+        ),
+        "admin_stats": (
+            "📊 <b>Статистика адмінки</b>\n"
+            "Користувачів: <b>{users}</b>\n"
+            "Підписок усього: <b>{subs_total}</b>\n"
+            "Підписано на Nordschleife: <b>{nord_subs}</b>\n"
+            "Підписано на GP-Strecke: <b>{gp_subs}</b>"
+        ),
+        "admin_users_usage": "Використання: /admin_users [limit]",
+        "admin_user_usage": "Використання: /admin_user &lt;chat_id&gt;",
+        "admin_no_users": "Користувачів не знайдено.",
+        "admin_users_title": "👥 <b>Останні користувачі (останні {limit})</b>",
+        "admin_user_row": (
+            "• <code>{chat_id}</code> | мова: <b>{user_lang}</b> | підписки: <b>{subs_count}</b>\n"
+            "  створено: {created_at}\n"
+            "  оновлено: {updated_at}"
+        ),
+        "admin_user_not_found": "Користувача не знайдено.",
+        "admin_no_subs": "немає",
+        "admin_user_details": (
+            "👤 <b>Профіль користувача</b>\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "Мова: <b>{user_lang}</b>\n"
+            "Створено: {created_at}\n"
+            "Оновлено: {updated_at}\n"
+            "Підписки: {subscriptions}"
+        ),
         "placeholder": "Оберіть дію…",
         "lang_en": "English",
         "lang_ru": "Русский",
@@ -364,6 +466,40 @@ CATALOGS: dict[str, dict[str, str]] = {
         "broadcast_denied": "⛔ Nicht autorisiert.",
         "broadcast_done": "✅ Broadcast an {ok} Chats ({fail} Fehler).",
         "broadcast_empty": "Keine bekannten Nutzer.",
+        "admin_help": (
+            "🛠 <b>Admin-Bereich</b>\n"
+            f"{DIVIDER}\n"
+            "/admin_stats — Bot-Statistik\n"
+            "/admin_users [limit] — letzte Nutzer (Standard: 20, max: 100)\n"
+            "/admin_user &lt;chat_id&gt; — Details zu einem Nutzer\n"
+            "/broadcast &lt;Nachricht&gt; — an alle bekannten Nutzer senden"
+        ),
+        "admin_stats": (
+            "📊 <b>Admin-Statistik</b>\n"
+            "Nutzer: <b>{users}</b>\n"
+            "Abos gesamt: <b>{subs_total}</b>\n"
+            "Nordschleife-Abonnenten: <b>{nord_subs}</b>\n"
+            "GP-Strecke-Abonnenten: <b>{gp_subs}</b>"
+        ),
+        "admin_users_usage": "Nutzung: /admin_users [limit]",
+        "admin_user_usage": "Nutzung: /admin_user &lt;chat_id&gt;",
+        "admin_no_users": "Keine Nutzer gefunden.",
+        "admin_users_title": "👥 <b>Letzte Nutzer (letzte {limit})</b>",
+        "admin_user_row": (
+            "• <code>{chat_id}</code> | Sprache: <b>{user_lang}</b> | Abos: <b>{subs_count}</b>\n"
+            "  erstellt: {created_at}\n"
+            "  aktualisiert: {updated_at}"
+        ),
+        "admin_user_not_found": "Nutzer nicht gefunden.",
+        "admin_no_subs": "keine",
+        "admin_user_details": (
+            "👤 <b>Nutzerdetails</b>\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "Sprache: <b>{user_lang}</b>\n"
+            "Erstellt: {created_at}\n"
+            "Aktualisiert: {updated_at}\n"
+            "Abos: {subscriptions}"
+        ),
         "placeholder": "Option wählen…",
         "lang_en": "English",
         "lang_ru": "Русский",

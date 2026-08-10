@@ -9,7 +9,7 @@ from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
 from aiogram.filters import BaseFilter, Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, Message, ReplyKeyboardMarkup
 
-from bot.config import ADMIN_CHAT_IDS, TRACK_NORDSCHLEIFE
+from bot.config import ADMIN_CHAT_IDS, TRACK_GP, TRACK_NORDSCHLEIFE
 from bot.http_fetch import fetch_ring_data, fetch_weather_data, fetch_weather_forecast
 from bot.i18n import (
     BTN_HELP,
@@ -73,6 +73,10 @@ async def safe_answer(
 async def _lang(storage: Storage, chat_id: int, fallback: str = "en") -> str:
     stored = await storage.get_language(chat_id)
     return normalize_lang(stored or fallback)
+
+
+def _is_admin(chat_id: int) -> bool:
+    return chat_id in ADMIN_CHAT_IDS
 
 
 @router.message(CommandStart())
@@ -154,6 +158,134 @@ async def handle_broadcast(
     await safe_answer(
         message,
         t(lang, "broadcast_done", ok=ok, fail=fail),
+        main_menu_keyboard(lang),
+    )
+
+
+@router.message(Command("admin"))
+async def handle_admin(
+    message: Message,
+    storage: Storage,
+    lang: str = "en",
+) -> None:
+    lang = await _lang(storage, message.chat.id, lang)
+    if not _is_admin(message.chat.id):
+        await safe_answer(message, t(lang, "broadcast_denied"), main_menu_keyboard(lang))
+        return
+    await safe_answer(message, t(lang, "admin_help"), main_menu_keyboard(lang))
+
+
+@router.message(Command("admin_stats"))
+async def handle_admin_stats(
+    message: Message,
+    storage: Storage,
+    lang: str = "en",
+) -> None:
+    lang = await _lang(storage, message.chat.id, lang)
+    if not _is_admin(message.chat.id):
+        await safe_answer(message, t(lang, "broadcast_denied"), main_menu_keyboard(lang))
+        return
+
+    users = await storage.total_users()
+    subs_total = await storage.total_subscriptions()
+    nord_subs = await storage.total_subscribers_for_track(TRACK_NORDSCHLEIFE)
+    gp_subs = await storage.total_subscribers_for_track(TRACK_GP)
+    await safe_answer(
+        message,
+        t(
+            lang,
+            "admin_stats",
+            users=users,
+            subs_total=subs_total,
+            nord_subs=nord_subs,
+            gp_subs=gp_subs,
+        ),
+        main_menu_keyboard(lang),
+    )
+
+
+@router.message(Command("admin_users"))
+async def handle_admin_users(
+    message: Message,
+    command: CommandObject,
+    storage: Storage,
+    lang: str = "en",
+) -> None:
+    lang = await _lang(storage, message.chat.id, lang)
+    if not _is_admin(message.chat.id):
+        await safe_answer(message, t(lang, "broadcast_denied"), main_menu_keyboard(lang))
+        return
+
+    raw_limit = (command.args or "").strip()
+    limit = 20
+    if raw_limit:
+        try:
+            limit = max(1, min(int(raw_limit), 100))
+        except ValueError:
+            await safe_answer(message, t(lang, "admin_users_usage"), main_menu_keyboard(lang))
+            return
+
+    users = await storage.recent_users(limit)
+    if not users:
+        await safe_answer(message, t(lang, "admin_no_users"), main_menu_keyboard(lang))
+        return
+
+    lines = [t(lang, "admin_users_title", limit=len(users))]
+    for chat_id, user_lang, created_at, updated_at, subs_count in users:
+        lines.append(
+            t(
+                lang,
+                "admin_user_row",
+                chat_id=chat_id,
+                user_lang=user_lang,
+                created_at=created_at,
+                updated_at=updated_at,
+                subs_count=subs_count,
+            )
+        )
+    await safe_answer(message, "\n".join(lines), main_menu_keyboard(lang))
+
+
+@router.message(Command("admin_user"))
+async def handle_admin_user(
+    message: Message,
+    command: CommandObject,
+    storage: Storage,
+    lang: str = "en",
+) -> None:
+    lang = await _lang(storage, message.chat.id, lang)
+    if not _is_admin(message.chat.id):
+        await safe_answer(message, t(lang, "broadcast_denied"), main_menu_keyboard(lang))
+        return
+
+    raw_chat_id = (command.args or "").strip()
+    if not raw_chat_id:
+        await safe_answer(message, t(lang, "admin_user_usage"), main_menu_keyboard(lang))
+        return
+    try:
+        target_chat_id = int(raw_chat_id)
+    except ValueError:
+        await safe_answer(message, t(lang, "admin_user_usage"), main_menu_keyboard(lang))
+        return
+
+    details = await storage.user_details(target_chat_id)
+    if details is None:
+        await safe_answer(message, t(lang, "admin_user_not_found"), main_menu_keyboard(lang))
+        return
+
+    chat_id, user_lang, created_at, updated_at, subscriptions = details
+    subs = ", ".join(subscriptions) if subscriptions else t(lang, "admin_no_subs")
+    await safe_answer(
+        message,
+        t(
+            lang,
+            "admin_user_details",
+            chat_id=chat_id,
+            user_lang=user_lang,
+            created_at=created_at,
+            updated_at=updated_at,
+            subscriptions=subs,
+        ),
         main_menu_keyboard(lang),
     )
 

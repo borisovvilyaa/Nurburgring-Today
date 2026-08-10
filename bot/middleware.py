@@ -62,7 +62,18 @@ class RateLimitMiddleware(BaseMiddleware):
             return await handler(event, data)
 
         text = (event.text or "").strip()
-        if text.startswith(("/start", "/help", "/language", "/broadcast")):
+        if text.startswith(
+            (
+                "/start",
+                "/help",
+                "/language",
+                "/broadcast",
+                "/admin",
+                "/admin_stats",
+                "/admin_users",
+                "/admin_user",
+            )
+        ):
             return await handler(event, data)
 
         user_id = event.from_user.id
