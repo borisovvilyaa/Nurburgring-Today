@@ -131,9 +131,11 @@ CATALOGS: dict[str, dict[str, str]] = {
             "🛠 <b>Admin panel</b>\n"
             f"{DIVIDER}\n"
             "/admin_stats — bot usage stats\n"
-            "/admin_users [limit] — recent users (default: 20, max: 100)\n"
+            "/admin_users [page] — user list with pagination\n"
             "/admin_user &lt;chat_id&gt; — details for a specific user\n"
-            "/broadcast &lt;message&gt; — send to all known users"
+            "/broadcast &lt;message&gt; — send to all known users\n"
+            "\n"
+            "Tip: use ◀️ ▶️ buttons to browse users."
         ),
         "admin_stats": (
             "📊 <b>Admin stats</b>\n"
@@ -142,25 +144,31 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Nordschleife subscribers: <b>{nord_subs}</b>\n"
             "GP-Strecke subscribers: <b>{gp_subs}</b>"
         ),
-        "admin_users_usage": "Usage: /admin_users [limit]",
+        "admin_users_usage": "Usage: /admin_users [page]",
         "admin_user_usage": "Usage: /admin_user &lt;chat_id&gt;",
         "admin_no_users": "No users found.",
-        "admin_users_title": "👥 <b>Recent users (last {limit})</b>",
-        "admin_user_row": (
-            "• {chat_id} | lang: <b>{user_lang}</b> | subs: <b>{subs_count}</b>\n"
-            "  created: {created_at}\n"
-            "  updated: {updated_at}"
-        ),
+        "admin_users_title": "👥 <b>Users</b>\nPage {page}/{pages} · total {total}",
         "admin_user_not_found": "User not found.",
         "admin_no_subs": "none",
+        "admin_user_username": "Username: <b>{username}</b>",
+        "admin_user_username_missing": "Username: <i>not set</i>",
         "admin_user_details": (
-            "👤 <b>User details</b>\n"
-            "Chat ID: {chat_id}\n"
+            "👤 <b>User profile</b>\n"
+            f"{DIVIDER}\n"
+            "Name: {profile_link}\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "{username_line}\n"
             "Language: <b>{user_lang}</b>\n"
             "Created: {created_at}\n"
             "Updated: {updated_at}\n"
             "Subscriptions: {subscriptions}"
         ),
+        "admin_btn_refresh": "🔄 Refresh",
+        "admin_btn_stats": "📊 Stats",
+        "admin_btn_prev": "◀️ Prev",
+        "admin_btn_next": "Next ▶️",
+        "admin_btn_open_profile": "🔗 Open Telegram profile",
+        "admin_btn_back_users": "⬅️ Back to list",
         "placeholder": "Choose an option…",
         "lang_en": "English",
         "lang_ru": "Русский",
@@ -245,9 +253,11 @@ CATALOGS: dict[str, dict[str, str]] = {
             "🛠 <b>Админка</b>\n"
             f"{DIVIDER}\n"
             "/admin_stats — статистика бота\n"
-            "/admin_users [limit] — последние пользователи (по умолчанию: 20, максимум: 100)\n"
+            "/admin_users [страница] — список пользователей с пагинацией\n"
             "/admin_user &lt;chat_id&gt; — детали по конкретному пользователю\n"
-            "/broadcast &lt;сообщение&gt; — рассылка всем известным пользователям"
+            "/broadcast &lt;сообщение&gt; — рассылка всем известным пользователям\n"
+            "\n"
+            "Подсказка: листайте список кнопками ◀️ ▶️."
         ),
         "admin_stats": (
             "📊 <b>Статистика админки</b>\n"
@@ -256,25 +266,31 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Подписано на Nordschleife: <b>{nord_subs}</b>\n"
             "Подписано на GP-Strecke: <b>{gp_subs}</b>"
         ),
-        "admin_users_usage": "Использование: /admin_users [limit]",
+        "admin_users_usage": "Использование: /admin_users [страница]",
         "admin_user_usage": "Использование: /admin_user &lt;chat_id&gt;",
         "admin_no_users": "Пользователи не найдены.",
-        "admin_users_title": "👥 <b>Последние пользователи (последние {limit})</b>",
-        "admin_user_row": (
-            "• {chat_id} | язык: <b>{user_lang}</b> | подписки: <b>{subs_count}</b>\n"
-            "  создан: {created_at}\n"
-            "  обновлён: {updated_at}"
-        ),
+        "admin_users_title": "👥 <b>Пользователи</b>\nСтр. {page}/{pages} · всего {total}",
         "admin_user_not_found": "Пользователь не найден.",
         "admin_no_subs": "нет",
+        "admin_user_username": "Ник: <b>{username}</b>",
+        "admin_user_username_missing": "Ник: <i>не указан</i>",
         "admin_user_details": (
-            "👤 <b>Карточка пользователя</b>\n"
-            "Chat ID: {chat_id}\n"
+            "👤 <b>Профиль пользователя</b>\n"
+            f"{DIVIDER}\n"
+            "Имя: {profile_link}\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "{username_line}\n"
             "Язык: <b>{user_lang}</b>\n"
             "Создан: {created_at}\n"
             "Обновлён: {updated_at}\n"
             "Подписки: {subscriptions}"
         ),
+        "admin_btn_refresh": "🔄 Обновить",
+        "admin_btn_stats": "📊 Статистика",
+        "admin_btn_prev": "◀️ Назад",
+        "admin_btn_next": "Далее ▶️",
+        "admin_btn_open_profile": "🔗 Открыть профиль",
+        "admin_btn_back_users": "⬅️ К списку",
         "placeholder": "Выберите действие…",
         "lang_en": "English",
         "lang_ru": "Русский",
@@ -359,9 +375,11 @@ CATALOGS: dict[str, dict[str, str]] = {
             "🛠 <b>Адмін-панель</b>\n"
             f"{DIVIDER}\n"
             "/admin_stats — статистика бота\n"
-            "/admin_users [limit] — останні користувачі (типово: 20, максимум: 100)\n"
+            "/admin_users [сторінка] — список користувачів з пагінацією\n"
             "/admin_user &lt;chat_id&gt; — деталі конкретного користувача\n"
-            "/broadcast &lt;повідомлення&gt; — розсилка всім відомим користувачам"
+            "/broadcast &lt;повідомлення&gt; — розсилка всім відомим користувачам\n"
+            "\n"
+            "Підказка: гортайте список кнопками ◀️ ▶️."
         ),
         "admin_stats": (
             "📊 <b>Статистика адмінки</b>\n"
@@ -370,25 +388,31 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Підписано на Nordschleife: <b>{nord_subs}</b>\n"
             "Підписано на GP-Strecke: <b>{gp_subs}</b>"
         ),
-        "admin_users_usage": "Використання: /admin_users [limit]",
+        "admin_users_usage": "Використання: /admin_users [сторінка]",
         "admin_user_usage": "Використання: /admin_user &lt;chat_id&gt;",
         "admin_no_users": "Користувачів не знайдено.",
-        "admin_users_title": "👥 <b>Останні користувачі (останні {limit})</b>",
-        "admin_user_row": (
-            "• {chat_id} | мова: <b>{user_lang}</b> | підписки: <b>{subs_count}</b>\n"
-            "  створено: {created_at}\n"
-            "  оновлено: {updated_at}"
-        ),
+        "admin_users_title": "👥 <b>Користувачі</b>\nСтор. {page}/{pages} · усього {total}",
         "admin_user_not_found": "Користувача не знайдено.",
         "admin_no_subs": "немає",
+        "admin_user_username": "Нік: <b>{username}</b>",
+        "admin_user_username_missing": "Нік: <i>не вказано</i>",
         "admin_user_details": (
             "👤 <b>Профіль користувача</b>\n"
-            "Chat ID: {chat_id}\n"
+            f"{DIVIDER}\n"
+            "Ім'я: {profile_link}\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "{username_line}\n"
             "Мова: <b>{user_lang}</b>\n"
             "Створено: {created_at}\n"
             "Оновлено: {updated_at}\n"
             "Підписки: {subscriptions}"
         ),
+        "admin_btn_refresh": "🔄 Оновити",
+        "admin_btn_stats": "📊 Статистика",
+        "admin_btn_prev": "◀️ Назад",
+        "admin_btn_next": "Далі ▶️",
+        "admin_btn_open_profile": "🔗 Відкрити профіль",
+        "admin_btn_back_users": "⬅️ До списку",
         "placeholder": "Оберіть дію…",
         "lang_en": "English",
         "lang_ru": "Русский",
@@ -473,9 +497,11 @@ CATALOGS: dict[str, dict[str, str]] = {
             "🛠 <b>Admin-Bereich</b>\n"
             f"{DIVIDER}\n"
             "/admin_stats — Bot-Statistik\n"
-            "/admin_users [limit] — letzte Nutzer (Standard: 20, max: 100)\n"
+            "/admin_users [Seite] — Nutzerliste mit Pagination\n"
             "/admin_user &lt;chat_id&gt; — Details zu einem Nutzer\n"
-            "/broadcast &lt;Nachricht&gt; — an alle bekannten Nutzer senden"
+            "/broadcast &lt;Nachricht&gt; — an alle bekannten Nutzer senden\n"
+            "\n"
+            "Tipp: mit ◀️ ▶️ durch die Liste blättern."
         ),
         "admin_stats": (
             "📊 <b>Admin-Statistik</b>\n"
@@ -484,25 +510,31 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Nordschleife-Abonnenten: <b>{nord_subs}</b>\n"
             "GP-Strecke-Abonnenten: <b>{gp_subs}</b>"
         ),
-        "admin_users_usage": "Nutzung: /admin_users [limit]",
+        "admin_users_usage": "Nutzung: /admin_users [Seite]",
         "admin_user_usage": "Nutzung: /admin_user &lt;chat_id&gt;",
         "admin_no_users": "Keine Nutzer gefunden.",
-        "admin_users_title": "👥 <b>Letzte Nutzer (letzte {limit})</b>",
-        "admin_user_row": (
-            "• {chat_id} | Sprache: <b>{user_lang}</b> | Abos: <b>{subs_count}</b>\n"
-            "  erstellt: {created_at}\n"
-            "  aktualisiert: {updated_at}"
-        ),
+        "admin_users_title": "👥 <b>Nutzer</b>\nSeite {page}/{pages} · gesamt {total}",
         "admin_user_not_found": "Nutzer nicht gefunden.",
         "admin_no_subs": "keine",
+        "admin_user_username": "Username: <b>{username}</b>",
+        "admin_user_username_missing": "Username: <i>nicht gesetzt</i>",
         "admin_user_details": (
-            "👤 <b>Nutzerdetails</b>\n"
-            "Chat ID: {chat_id}\n"
+            "👤 <b>Nutzerprofil</b>\n"
+            f"{DIVIDER}\n"
+            "Name: {profile_link}\n"
+            "Chat ID: <code>{chat_id}</code>\n"
+            "{username_line}\n"
             "Sprache: <b>{user_lang}</b>\n"
             "Erstellt: {created_at}\n"
             "Aktualisiert: {updated_at}\n"
             "Abos: {subscriptions}"
         ),
+        "admin_btn_refresh": "🔄 Aktualisieren",
+        "admin_btn_stats": "📊 Statistik",
+        "admin_btn_prev": "◀️ Zurück",
+        "admin_btn_next": "Weiter ▶️",
+        "admin_btn_open_profile": "🔗 Profil öffnen",
+        "admin_btn_back_users": "⬅️ Zur Liste",
         "placeholder": "Option wählen…",
         "lang_en": "English",
         "lang_ru": "Русский",

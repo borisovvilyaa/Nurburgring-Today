@@ -10,7 +10,12 @@ async def test_storage_users_and_subscriptions(tmp_path) -> None:
     db_path = str(tmp_path / "test.db")
     storage = await Storage.connect(db_path)
     try:
-        await storage.upsert_user(111)
+        await storage.upsert_user(
+            111,
+            first_name="Test",
+            last_name="User",
+            username="testuser",
+        )
         assert await storage.get_language(111) == "en"
         await storage.set_language(111, "ru")
         assert await storage.get_language(111) == "ru"
@@ -27,14 +32,17 @@ async def test_storage_users_and_subscriptions(tmp_path) -> None:
 
         details = await storage.user_details(111)
         assert details is not None
-        assert details[0] == 111
-        assert details[1] == "ru"
-        assert details[4] == ["nordschleife", "ring_kartbahn"]
+        assert details.chat_id == 111
+        assert details.language == "ru"
+        assert details.first_name == "Test"
+        assert details.username == "testuser"
+        assert details.subscriptions == ["nordschleife", "ring_kartbahn"]
 
         recent = await storage.recent_users(limit=5)
         assert len(recent) == 1
-        assert recent[0][0] == 111
-        assert recent[0][4] == 2
+        assert recent[0].chat_id == 111
+        assert recent[0].subs_count == 2
+        assert recent[0].first_name == "Test"
 
         await storage.unsubscribe(111, "nordschleife")
         assert await storage.is_subscribed(111, "nordschleife") is False

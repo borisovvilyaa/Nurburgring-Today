@@ -24,6 +24,14 @@ def _chat_id(event: TelegramObject) -> int | None:
     return None
 
 
+def _from_user(event: TelegramObject):
+    if isinstance(event, Message) and event.from_user:
+        return event.from_user
+    if isinstance(event, CallbackQuery) and event.from_user:
+        return event.from_user
+    return None
+
+
 class EnsureUserMiddleware(BaseMiddleware):
     """Upsert every interacting user into SQLite."""
 
@@ -37,7 +45,16 @@ class EnsureUserMiddleware(BaseMiddleware):
         if chat_id is not None:
             storage: Storage | None = data.get("storage")
             if storage is not None:
-                await storage.upsert_user(chat_id)
+                tg_user = _from_user(event)
+                if tg_user is not None:
+                    await storage.upsert_user(
+                        chat_id,
+                        first_name=tg_user.first_name,
+                        last_name=tg_user.last_name,
+                        username=tg_user.username,
+                    )
+                else:
+                    await storage.upsert_user(chat_id)
                 lang = await storage.get_language(chat_id)
                 data["lang"] = lang or "en"
             else:

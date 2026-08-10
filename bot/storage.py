@@ -18,6 +18,30 @@ def _utc_now() -> str:
 
 
 @dataclass
+class UserRow:
+    chat_id: int
+    language: str
+    created_at: str
+    updated_at: str
+    subs_count: int
+    first_name: str | None = None
+    last_name: str | None = None
+    username: str | None = None
+
+
+@dataclass
+class UserDetails:
+    chat_id: int
+    language: str
+    created_at: str
+    updated_at: str
+    subscriptions: list[str]
+    first_name: str | None = None
+    last_name: str | None = None
+    username: str | None = None
+
+
+@dataclass
 class TrackState:
     track_key: str
     opened: bool
@@ -68,27 +92,67 @@ class Storage:
             """
         )
         await self._db.commit()
+        await self._migrate_schema()
 
-    async def upsert_user(self, chat_id: int, language: str | None = None) -> None:
+    async def _migrate_schema(self) -> None:
+        async with self._db.execute("PRAGMA table_info(users)") as cursor:
+            rows = await cursor.fetchall()
+        columns = {str(row[1]) for row in rows}
+        for column in ("first_name", "last_name", "username"):
+            if column not in columns:
+                await self._db.execute(f"ALTER TABLE users ADD COLUMN {column} TEXT")
+        await self._db.commit()
+
+    async def upsert_user(
+        self,
+        chat_id: int,
+        language: str | None = None,
+        *,
+        first_name: str | None = None,
+        last_name: str | None = None,
+        username: str | None = None,
+    ) -> None:
         now = _utc_now()
         lang = language if language in SUPPORTED_LANGUAGES else None
         existing = await self.get_language(chat_id)
         if existing is None:
             await self._db.execute(
-                "INSERT INTO users (chat_id, language, created_at, updated_at) VALUES (?, ?, ?, ?)",
-                (chat_id, lang or DEFAULT_LANGUAGE, now, now),
+                """
+                INSERT INTO users (
+                    chat_id, language, created_at, updated_at,
+                    first_name, last_name, username
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    chat_id,
+                    lang or DEFAULT_LANGUAGE,
+                    now,
+                    now,
+                    first_name,
+                    last_name,
+                    username,
+                ),
             )
         else:
+            updates: list[str] = ["updated_at = ?"]
+            params: list[object] = [now]
             if lang:
-                await self._db.execute(
-                    "UPDATE users SET language = ?, updated_at = ? WHERE chat_id = ?",
-                    (lang, now, chat_id),
-                )
-            else:
-                await self._db.execute(
-                    "UPDATE users SET updated_at = ? WHERE chat_id = ?",
-                    (now, chat_id),
-                )
+                updates.append("language = ?")
+                params.append(lang)
+            if first_name is not None:
+                updates.append("first_name = ?")
+                params.append(first_name)
+            if last_name is not None:
+                updates.append("last_name = ?")
+                params.append(last_name)
+            if username is not None:
+                updates.append("username = ?")
+                params.append(username)
+            params.append(chat_id)
+            await self._db.execute(
+                f"UPDATE users SET {', '.join(updates)} WHERE chat_id = ?",
+                params,
+            )
         await self._db.commit()
 
     async def get_language(self, chat_id: int) -> str | None:
@@ -163,10 +227,9 @@ class Storage:
             row = await cursor.fetchone()
             return int(row["cnt"]) if row else 0
 
-    async def recent_users(
-        self, limit: int = 20
-    ) -> list[tuple[int, str, str, str, int]]:
-        safe_limit = max(1, min(limit, 100))
+    async def recent_users(self, limit: int = 8, offset: int = 0) -> list[UserRow]:
+        safe_limit = max(1, min(limit, 20))
+        safe_offset = max(0, offset)
         async with self._db.execute(
             """
             SELECT
@@ -174,33 +237,40 @@ class Storage:
                 u.language,
                 u.created_at,
                 u.updated_at,
+                u.first_name,
+                u.last_name,
+                u.username,
                 COUNT(s.track_key) AS subs_count
             FROM users u
             LEFT JOIN subscriptions s ON s.chat_id = u.chat_id
-            GROUP BY u.chat_id, u.language, u.created_at, u.updated_at
+            GROUP BY
+                u.chat_id, u.language, u.created_at, u.updated_at,
+                u.first_name, u.last_name, u.username
             ORDER BY u.updated_at DESC
-            LIMIT ?
+            LIMIT ? OFFSET ?
             """,
-            (safe_limit,),
+            (safe_limit, safe_offset),
         ) as cursor:
             rows = await cursor.fetchall()
             return [
-                (
-                    int(r["chat_id"]),
-                    str(r["language"]),
-                    str(r["created_at"]),
-                    str(r["updated_at"]),
-                    int(r["subs_count"]),
+                UserRow(
+                    chat_id=int(r["chat_id"]),
+                    language=str(r["language"]),
+                    created_at=str(r["created_at"]),
+                    updated_at=str(r["updated_at"]),
+                    subs_count=int(r["subs_count"]),
+                    first_name=r["first_name"],
+                    last_name=r["last_name"],
+                    username=r["username"],
                 )
                 for r in rows
             ]
 
-    async def user_details(
-        self, chat_id: int
-    ) -> tuple[int, str, str, str, list[str]] | None:
+    async def user_details(self, chat_id: int) -> UserDetails | None:
         async with self._db.execute(
             """
-            SELECT chat_id, language, created_at, updated_at
+            SELECT chat_id, language, created_at, updated_at,
+                   first_name, last_name, username
             FROM users
             WHERE chat_id = ?
             """,
@@ -222,12 +292,15 @@ class Storage:
         ) as cursor:
             sub_rows = await cursor.fetchall()
 
-        return (
-            int(user_row["chat_id"]),
-            str(user_row["language"]),
-            str(user_row["created_at"]),
-            str(user_row["updated_at"]),
-            [str(r["track_key"]) for r in sub_rows],
+        return UserDetails(
+            chat_id=int(user_row["chat_id"]),
+            language=str(user_row["language"]),
+            created_at=str(user_row["created_at"]),
+            updated_at=str(user_row["updated_at"]),
+            subscriptions=[str(r["track_key"]) for r in sub_rows],
+            first_name=user_row["first_name"],
+            last_name=user_row["last_name"],
+            username=user_row["username"],
         )
 
     async def get_track_state(self, track_key: str) -> TrackState | None:

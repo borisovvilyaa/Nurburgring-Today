@@ -2,12 +2,18 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from html import escape
 
 import httpx
-from aiogram import F, Router
+from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
 from aiogram.filters import BaseFilter, Command, CommandObject, CommandStart
-from aiogram.types import CallbackQuery, Message, ReplyKeyboardMarkup
+from aiogram.types import (
+    CallbackQuery,
+    InlineKeyboardMarkup,
+    Message,
+    ReplyKeyboardMarkup,
+)
 
 from bot.config import ADMIN_CHAT_IDS, TRACK_GP, TRACK_NORDSCHLEIFE
 from bot.http_fetch import fetch_ring_data, fetch_weather_data, fetch_weather_forecast
@@ -29,19 +35,27 @@ from bot.i18n import (
     t,
     track_label,
 )
-from bot.keyboards import language_keyboard, main_menu_keyboard
+from bot.keyboards import (
+    admin_stats_keyboard,
+    admin_user_keyboard,
+    admin_users_keyboard,
+    language_keyboard,
+    main_menu_keyboard,
+)
 from bot.schedule import (
     build_combined_today_message,
     build_next_open_message,
     build_track_today_message,
     build_weekly_message,
 )
-from bot.storage import Storage
+from bot.storage import Storage, UserDetails, UserRow
 from bot.weather import normalize_forecast, normalize_weather
 
 logger = logging.getLogger("nurburgring_bot.handlers")
 
 router = Router()
+
+ADMIN_USERS_PAGE_SIZE = 8
 
 
 class ButtonKey(BaseFilter):
@@ -71,7 +85,9 @@ async def safe_answer(
 
 
 async def safe_answer_html(
-    message: Message, text: str, reply_markup: ReplyKeyboardMarkup
+    message: Message,
+    text: str,
+    reply_markup: ReplyKeyboardMarkup | InlineKeyboardMarkup | None = None,
 ) -> None:
     """Send a message with HTML parse mode enabled, required for tg://user profile links."""
     try:
@@ -84,6 +100,22 @@ async def safe_answer_html(
         logger.error("Failed to send message: %s", exc)
 
 
+async def safe_edit_html(
+    message: Message,
+    text: str,
+    reply_markup: InlineKeyboardMarkup | None = None,
+) -> None:
+    try:
+        await message.edit_text(text, reply_markup=reply_markup, parse_mode="HTML")
+    except TelegramRetryAfter as exc:
+        logger.warning("Flood control hit, retrying after %s seconds.", exc.retry_after)
+        await asyncio.sleep(exc.retry_after)
+        await message.edit_text(text, reply_markup=reply_markup, parse_mode="HTML")
+    except TelegramBadRequest as exc:
+        if "message is not modified" not in str(exc).lower():
+            logger.error("Failed to edit message: %s", exc)
+
+
 async def _lang(storage: Storage, chat_id: int, fallback: str = "en") -> str:
     stored = await storage.get_language(chat_id)
     return normalize_lang(stored or fallback)
@@ -93,9 +125,167 @@ def _is_admin(chat_id: int) -> bool:
     return chat_id in ADMIN_CHAT_IDS
 
 
-def _profile_link(chat_id: int) -> str:
-    """Build a tg://user deep link so tapping the chat_id opens the user's Telegram profile."""
-    return f'<a href="tg://user?id={chat_id}">{chat_id}</a>'
+def _profile_link(
+    chat_id: int,
+    first_name: str | None = None,
+    last_name: str | None = None,
+    username: str | None = None,
+) -> str:
+    """Build a tg://user deep link with a human-readable label."""
+    label = _user_display_label(chat_id, first_name, last_name, username)
+    return f'<a href="tg://user?id={chat_id}">{label}</a>'
+
+
+def _user_display_label(
+    chat_id: int,
+    first_name: str | None = None,
+    last_name: str | None = None,
+    username: str | None = None,
+) -> str:
+    parts: list[str] = []
+    if first_name:
+        name = escape(first_name)
+        if last_name:
+            name += f" {escape(last_name)}"
+        parts.append(name)
+    if username:
+        parts.append(f"@{escape(username)}")
+    if parts:
+        return " ".join(parts)
+    return str(chat_id)
+
+
+def _username_line(lang: str, username: str | None) -> str:
+    if username:
+        return t(lang, "admin_user_username", username=f"@{escape(username)}")
+    return t(lang, "admin_user_username_missing")
+
+
+async def _refresh_user_profile(bot: Bot, storage: Storage, user: UserRow | UserDetails) -> UserRow | UserDetails:
+    if user.first_name or user.username:
+        return user
+    try:
+        chat = await bot.get_chat(user.chat_id)
+    except Exception as exc:
+        logger.debug("Could not fetch chat %s: %s", user.chat_id, exc)
+        return user
+
+    first_name = chat.first_name
+    last_name = chat.last_name
+    username = chat.username
+    if not first_name and not username:
+        return user
+
+    await storage.upsert_user(
+        user.chat_id,
+        first_name=first_name,
+        last_name=last_name,
+        username=username,
+    )
+    user.first_name = first_name
+    user.last_name = last_name
+    user.username = username
+    return user
+
+
+def _admin_total_pages(total_users: int) -> int:
+    if total_users <= 0:
+        return 1
+    return (total_users + ADMIN_USERS_PAGE_SIZE - 1) // ADMIN_USERS_PAGE_SIZE
+
+
+def _build_admin_users_text(lang: str, page: int, total_users: int) -> str:
+    total_pages = _admin_total_pages(total_users)
+    safe_page = min(max(page, 0), max(total_pages - 1, 0))
+    return t(
+        lang,
+        "admin_users_title",
+        page=safe_page + 1,
+        pages=total_pages,
+        total=total_users,
+    )
+
+
+def _build_admin_user_text(lang: str, user: UserDetails) -> str:
+    subs = ", ".join(user.subscriptions) if user.subscriptions else t(lang, "admin_no_subs")
+    return t(
+        lang,
+        "admin_user_details",
+        profile_link=_profile_link(
+            user.chat_id, user.first_name, user.last_name, user.username
+        ),
+        chat_id=user.chat_id,
+        username_line=_username_line(lang, user.username),
+        user_lang=user.language,
+        created_at=user.created_at,
+        updated_at=user.updated_at,
+        subscriptions=subs,
+    )
+
+
+async def _send_admin_users(
+    message: Message,
+    bot: Bot,
+    storage: Storage,
+    lang: str,
+    page: int = 0,
+    *,
+    edit: bool = False,
+) -> None:
+    total_users = await storage.total_users()
+    if total_users == 0:
+        text = t(lang, "admin_no_users")
+        markup = main_menu_keyboard(lang)
+        if edit:
+            await safe_edit_html(message, text)
+        else:
+            await safe_answer(message, text, markup)
+        return
+
+    total_pages = _admin_total_pages(total_users)
+    safe_page = min(max(page, 0), total_pages - 1)
+    offset = safe_page * ADMIN_USERS_PAGE_SIZE
+    users = await storage.recent_users(ADMIN_USERS_PAGE_SIZE, offset)
+
+    refreshed: list[UserRow] = []
+    for user in users:
+        refreshed.append(await _refresh_user_profile(bot, storage, user))  # type: ignore[arg-type]
+
+    text = _build_admin_users_text(lang, safe_page, total_users)
+    markup = admin_users_keyboard(refreshed, safe_page, total_pages, lang)
+    if edit:
+        await safe_edit_html(message, text, markup)
+    else:
+        await safe_answer_html(message, text, markup)
+
+
+async def _send_admin_user(
+    message: Message,
+    bot: Bot,
+    storage: Storage,
+    lang: str,
+    target_chat_id: int,
+    page: int = 0,
+    *,
+    edit: bool = False,
+) -> bool:
+    details = await storage.user_details(target_chat_id)
+    if details is None:
+        text = t(lang, "admin_user_not_found")
+        if edit:
+            await safe_edit_html(message, text)
+        else:
+            await safe_answer(message, text, main_menu_keyboard(lang))
+        return False
+
+    details = await _refresh_user_profile(bot, storage, details)  # type: ignore[assignment]
+    text = _build_admin_user_text(lang, details)
+    markup = admin_user_keyboard(target_chat_id, page, lang)
+    if edit:
+        await safe_edit_html(message, text, markup)
+    else:
+        await safe_answer_html(message, text, markup)
+    return True
 
 
 @router.message(CommandStart())
@@ -235,34 +425,16 @@ async def handle_admin_users(
         await safe_answer(message, t(lang, "broadcast_denied"), main_menu_keyboard(lang))
         return
 
-    raw_limit = (command.args or "").strip()
-    limit = 20
-    if raw_limit:
+    raw_page = (command.args or "").strip()
+    page = 0
+    if raw_page:
         try:
-            limit = max(1, min(int(raw_limit), 100))
+            page = max(0, int(raw_page) - 1)
         except ValueError:
             await safe_answer(message, t(lang, "admin_users_usage"), main_menu_keyboard(lang))
             return
 
-    users = await storage.recent_users(limit)
-    if not users:
-        await safe_answer(message, t(lang, "admin_no_users"), main_menu_keyboard(lang))
-        return
-
-    lines = [t(lang, "admin_users_title", limit=len(users))]
-    for chat_id, user_lang, created_at, updated_at, subs_count in users:
-        lines.append(
-            t(
-                lang,
-                "admin_user_row",
-                chat_id=_profile_link(chat_id),
-                user_lang=user_lang,
-                created_at=created_at,
-                updated_at=updated_at,
-                subs_count=subs_count,
-            )
-        )
-    await safe_answer_html(message, "\n".join(lines), main_menu_keyboard(lang))
+    await _send_admin_users(message, message.bot, storage, lang, page)
 
 
 @router.message(Command("admin_user"))
@@ -287,26 +459,95 @@ async def handle_admin_user(
         await safe_answer(message, t(lang, "admin_user_usage"), main_menu_keyboard(lang))
         return
 
-    details = await storage.user_details(target_chat_id)
-    if details is None:
-        await safe_answer(message, t(lang, "admin_user_not_found"), main_menu_keyboard(lang))
+    await _send_admin_user(message, message.bot, storage, lang, target_chat_id)
+
+
+@router.callback_query(F.data.startswith("admin:"))
+async def handle_admin_callback(
+    query: CallbackQuery,
+    storage: Storage,
+    lang: str = "en",
+) -> None:
+    admin_chat_id = query.message.chat.id if query.message else query.from_user.id
+    lang = await _lang(storage, admin_chat_id, lang)
+    if not _is_admin(admin_chat_id):
+        await query.answer(t(lang, "broadcast_denied"), show_alert=True)
         return
 
-    chat_id, user_lang, created_at, updated_at, subscriptions = details
-    subs = ", ".join(subscriptions) if subscriptions else t(lang, "admin_no_subs")
-    await safe_answer_html(
-        message,
-        t(
+    data = (query.data or "").split(":")
+    action = data[1] if len(data) > 1 else ""
+
+    if action == "users":
+        page = 0
+        if len(data) > 2:
+            try:
+                page = max(0, int(data[2]))
+            except ValueError:
+                pass
+        if query.message:
+            await _send_admin_users(
+                query.message, query.bot, storage, lang, page, edit=True
+            )
+        await query.answer()
+        return
+
+    if action == "user":
+        if len(data) < 3:
+            await query.answer()
+            return
+        try:
+            target_chat_id = int(data[2])
+        except ValueError:
+            await query.answer()
+            return
+        page = 0
+        if len(data) > 3:
+            try:
+                page = max(0, int(data[3]))
+            except ValueError:
+                pass
+        if query.message:
+            await _send_admin_user(
+                query.message,
+                query.bot,
+                storage,
+                lang,
+                target_chat_id,
+                page,
+                edit=True,
+            )
+        await query.answer()
+        return
+
+    if action == "stats":
+        page = 0
+        if len(data) > 2:
+            try:
+                page = max(0, int(data[2]))
+            except ValueError:
+                pass
+        users = await storage.total_users()
+        subs_total = await storage.total_subscriptions()
+        nord_subs = await storage.total_subscribers_for_track(TRACK_NORDSCHLEIFE)
+        gp_subs = await storage.total_subscribers_for_track(TRACK_GP)
+        text = t(
             lang,
-            "admin_user_details",
-            chat_id=_profile_link(chat_id),
-            user_lang=user_lang,
-            created_at=created_at,
-            updated_at=updated_at,
-            subscriptions=subs,
-        ),
-        main_menu_keyboard(lang),
-    )
+            "admin_stats",
+            users=users,
+            subs_total=subs_total,
+            nord_subs=nord_subs,
+            gp_subs=gp_subs,
+        )
+        if query.message:
+            await safe_edit_html(
+                query.message,
+                text,
+                admin_stats_keyboard(page, lang),
+            )
+        await query.answer()
+        return
+
+    await query.answer()
 
 
 @router.message(ButtonKey(BTN_TODAY_ALL))
