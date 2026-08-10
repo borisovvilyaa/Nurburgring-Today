@@ -1,3 +1,6 @@
+# ============================================================
+# FILE: bot/i18n.py
+# ============================================================
 from __future__ import annotations
 
 from bot.config import (
@@ -144,7 +147,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_users": "No users found.",
         "admin_users_title": "👥 <b>Recent users (last {limit})</b>",
         "admin_user_row": (
-            "• <code>{chat_id}</code> | lang: <b>{user_lang}</b> | subs: <b>{subs_count}</b>\n"
+            "• {chat_id} | lang: <b>{user_lang}</b> | subs: <b>{subs_count}</b>\n"
             "  created: {created_at}\n"
             "  updated: {updated_at}"
         ),
@@ -152,7 +155,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_subs": "none",
         "admin_user_details": (
             "👤 <b>User details</b>\n"
-            "Chat ID: <code>{chat_id}</code>\n"
+            "Chat ID: {chat_id}\n"
             "Language: <b>{user_lang}</b>\n"
             "Created: {created_at}\n"
             "Updated: {updated_at}\n"
@@ -258,7 +261,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_users": "Пользователи не найдены.",
         "admin_users_title": "👥 <b>Последние пользователи (последние {limit})</b>",
         "admin_user_row": (
-            "• <code>{chat_id}</code> | язык: <b>{user_lang}</b> | подписки: <b>{subs_count}</b>\n"
+            "• {chat_id} | язык: <b>{user_lang}</b> | подписки: <b>{subs_count}</b>\n"
             "  создан: {created_at}\n"
             "  обновлён: {updated_at}"
         ),
@@ -266,7 +269,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_subs": "нет",
         "admin_user_details": (
             "👤 <b>Карточка пользователя</b>\n"
-            "Chat ID: <code>{chat_id}</code>\n"
+            "Chat ID: {chat_id}\n"
             "Язык: <b>{user_lang}</b>\n"
             "Создан: {created_at}\n"
             "Обновлён: {updated_at}\n"
@@ -372,7 +375,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_users": "Користувачів не знайдено.",
         "admin_users_title": "👥 <b>Останні користувачі (останні {limit})</b>",
         "admin_user_row": (
-            "• <code>{chat_id}</code> | мова: <b>{user_lang}</b> | підписки: <b>{subs_count}</b>\n"
+            "• {chat_id} | мова: <b>{user_lang}</b> | підписки: <b>{subs_count}</b>\n"
             "  створено: {created_at}\n"
             "  оновлено: {updated_at}"
         ),
@@ -380,7 +383,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_subs": "немає",
         "admin_user_details": (
             "👤 <b>Профіль користувача</b>\n"
-            "Chat ID: <code>{chat_id}</code>\n"
+            "Chat ID: {chat_id}\n"
             "Мова: <b>{user_lang}</b>\n"
             "Створено: {created_at}\n"
             "Оновлено: {updated_at}\n"
@@ -486,7 +489,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_users": "Keine Nutzer gefunden.",
         "admin_users_title": "👥 <b>Letzte Nutzer (letzte {limit})</b>",
         "admin_user_row": (
-            "• <code>{chat_id}</code> | Sprache: <b>{user_lang}</b> | Abos: <b>{subs_count}</b>\n"
+            "• {chat_id} | Sprache: <b>{user_lang}</b> | Abos: <b>{subs_count}</b>\n"
             "  erstellt: {created_at}\n"
             "  aktualisiert: {updated_at}"
         ),
@@ -494,7 +497,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "admin_no_subs": "keine",
         "admin_user_details": (
             "👤 <b>Nutzerdetails</b>\n"
-            "Chat ID: <code>{chat_id}</code>\n"
+            "Chat ID: {chat_id}\n"
             "Sprache: <b>{user_lang}</b>\n"
             "Erstellt: {created_at}\n"
             "Aktualisiert: {updated_at}\n"
