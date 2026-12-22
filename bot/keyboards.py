@@ -18,6 +18,7 @@ from bot.i18n import (
     BTN_TODAY_ALL,
     BTN_TODAY_GP,
     BTN_TODAY_NORD,
+    BTN_TRACK_STATUS,
     BTN_WEEK_GP,
     BTN_WEEK_NORD,
     button_label,
@@ -29,6 +30,7 @@ from bot.storage import UserRow
 def main_menu_keyboard(lang: str | None = "en") -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
         keyboard=[
+            [KeyboardButton(text=button_label(lang, BTN_TRACK_STATUS))],
             [KeyboardButton(text=button_label(lang, BTN_TODAY_ALL))],
             [
                 KeyboardButton(text=button_label(lang, BTN_TODAY_NORD)),

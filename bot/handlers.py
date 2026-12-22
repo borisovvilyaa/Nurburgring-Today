@@ -9,7 +9,9 @@ from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
 from aiogram.filters import BaseFilter, Command, CommandObject, CommandStart
 from aiogram.types import (
+    BufferedInputFile,
     CallbackQuery,
+    InputMediaPhoto,
     InlineKeyboardMarkup,
     Message,
     ReplyKeyboardMarkup,
@@ -27,6 +29,7 @@ from bot.i18n import (
     BTN_TODAY_ALL,
     BTN_TODAY_GP,
     BTN_TODAY_NORD,
+    BTN_TRACK_STATUS,
     BTN_WEEK_GP,
     BTN_WEEK_NORD,
     TRACK_FOR_BUTTON,
@@ -48,6 +51,7 @@ from bot.schedule import (
     build_track_today_message,
     build_weekly_message,
 )
+from bot.panorama import capture_track_shots
 from bot.storage import Storage, UserDetails, UserRow
 from bot.weather import normalize_forecast, normalize_weather
 
@@ -548,6 +552,68 @@ async def handle_admin_callback(
         return
 
     await query.answer()
+
+
+@router.message(ButtonKey(BTN_TRACK_STATUS))
+async def handle_track_status(
+    message: Message,
+    storage: Storage,
+    lang: str = "en",
+) -> None:
+    lang = await _lang(storage, message.chat.id, lang)
+    wait_msg = await message.answer(
+        t(lang, "track_status_wait"),
+        reply_markup=main_menu_keyboard(lang),
+    )
+
+    try:
+        shots = await capture_track_shots()
+    except Exception:
+        logger.exception("Nordschleife panorama capture failed")
+        await safe_answer(
+            message,
+            t(lang, "track_status_failed"),
+            main_menu_keyboard(lang),
+        )
+        return
+    finally:
+        try:
+            await wait_msg.delete()
+        except Exception:
+            pass
+
+    pit_color = t(lang, f"pit_color_{shots.pit_color}")
+    caption = t(lang, "track_status_caption", pit_color=pit_color)
+    media = [
+        InputMediaPhoto(
+            media=BufferedInputFile(shots.pit, filename="pit.png"),
+        ),
+        InputMediaPhoto(
+            media=BufferedInputFile(shots.time, filename="time.png"),
+        ),
+        InputMediaPhoto(
+            media=BufferedInputFile(shots.full, filename="nordschleife.png"),
+            caption=caption,
+        ),
+    ]
+
+    try:
+        await message.answer_media_group(media=media)
+        await message.answer("👇", reply_markup=main_menu_keyboard(lang))
+    except TelegramRetryAfter as exc:
+        logger.warning(
+            "Telegram flood control: retrying after %s seconds", exc.retry_after
+        )
+        await asyncio.sleep(exc.retry_after)
+        await message.answer_media_group(media=media)
+        await message.answer("👇", reply_markup=main_menu_keyboard(lang))
+    except TelegramBadRequest as exc:
+        logger.error("Failed to send track status photos: %s", exc)
+        await safe_answer(
+            message,
+            t(lang, "track_status_failed"),
+            main_menu_keyboard(lang),
+        )
 
 
 @router.message(ButtonKey(BTN_TODAY_ALL))

@@ -40,6 +40,14 @@ NURBURG_LON: float = 6.9472
 RING_CACHE_TTL_SECONDS: int = 90
 WEATHER_CACHE_TTL_SECONDS: int = 24 * 60 * 60
 FORECAST_CACHE_TTL_SECONDS: int = 3 * 60 * 60
+PANORAMA_CACHE_TTL_SECONDS: int = int(
+    os.environ.get("PANORAMA_CACHE_TTL_SECONDS", "60")
+)
+PANORAMA_URL: str = os.environ.get(
+    "PANORAMA_URL",
+    "https://panorama.nuerburgring.de/nordschleife-start",
+)
+CHROME_BINARY: str = os.environ.get("CHROME_BINARY", "")
 
 TRACK_NORDSCHLEIFE: str = "nordschleife"
 TRACK_GP: str = "ring_kartbahn"

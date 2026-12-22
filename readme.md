@@ -2,7 +2,7 @@
 
 **Python · aiogram · HTTPX · SQLite · Telegram**
 
-A driver planning a trip to the Nürburgring can check both circuits in one Telegram message, look ahead seven days and subscribe to opening changes for just one track. The bot supports English, German, Ukrainian and Russian.
+A driver planning a trip to the Nürburgring can check both circuits in one Telegram message, look ahead seven days and subscribe to opening changes for just one track. It can also capture the live Nordschleife panorama and classify the PIT indicator color. The bot supports English, German, Ukrainian and Russian.
 
 [Offline preview](#offline-preview) · [Run the bot](#quick-start) · [Configuration](#environment-variables) · [Tests](#tests)
 
@@ -54,6 +54,29 @@ The [notification loop](bot/notify.py) compares the opening flag, status text an
 
 The [HTTP client](bot/http_fetch.py) caches schedule data for 90 seconds, current weather for 24 hours and forecasts for three hours. The bot also supports per-user rate limiting, optional Prometheus metrics and administrator broadcasts.
 
+## Live camera and PIT color recognition
+
+The live-camera button captures the Nordschleife panorama and sends three views to Telegram: the PIT status board, the displayed time and the full scene. A caption reports the detected PIT frame color.
+
+```mermaid
+flowchart LR
+  A[Official panorama] --> B[Headless Chromium via Selenium]
+  B --> C[Replay viewer navigation]
+  C --> D[Capture and crop PIT board]
+  D --> E[OpenCV HSV color masks]
+  E --> F{Frame spans the crop?}
+  F -->|Yes| G[Green / yellow / red]
+  F -->|No| H[Black fallback]
+  D --> I[Time and full panorama]
+  G --> J[Telegram photo group]
+  H --> J
+  I --> J
+```
+
+The [color classifier](bot/color_classifier.py) checks whether a candidate color forms a large frame across the PIT crop, so a similarly colored patch inside the panorama does not become the status. Morphological closing bridges small gaps caused by reflections. The [capture pipeline](bot/panorama.py) opens the panorama, replays saved viewer navigation and extracts the PIT board, time and full scene. This is deterministic OpenCV image processing; it does not use a trained model and it reports the camera's PIT indicator color, not an official circuit-open status.
+
+The camera feature needs Chrome or Chromium. Selenium Manager can locate a driver automatically when it can reach the network. Set `CHROME_BINARY` or `CHROMEDRIVER_BINARY` when the browser binaries are installed in custom locations. The live camera endpoint can be changed with `PANORAMA_URL`.
+
 ## Quick start
 
 After installing the dependencies above, copy the configuration template.
@@ -89,6 +112,10 @@ Polling is the default and needs no public webhook URL.
 | `BOT_TOKEN` | yes | — | Telegram Bot API token |
 | `RING_PROXY_URL` | for schedule data | unset | Schedule JSON source |
 | `OPENWEATHER_API_KEY` | no* | empty | Weather disabled if unset |
+| `PANORAMA_URL` | no | Nürburgring Nordschleife panorama | Live camera page |
+| `PANORAMA_CACHE_TTL_SECONDS` | no | `60` | Reuse a recent panorama capture |
+| `CHROME_BINARY` | no | Selenium default | Chrome or Chromium executable |
+| `CHROMEDRIVER_BINARY` | no | Selenium Manager | Optional driver executable |
 | `ADMIN_CHAT_IDS` | for broadcast | empty | Comma-separated chat IDs |
 | `BOT_MODE` | no | `polling` | `polling` or `webhook` |
 | `WEBHOOK_URL` | for webhook | — | Public HTTPS origin |
@@ -154,6 +181,9 @@ Schedule and weather fixtures live under `tests/fixtures/`.
 │   ├── metrics.py          # Prometheus text exporter
 │   ├── middleware.py       # rate limit, ensure user
 │   ├── notify.py           # background status polling
+│   ├── color_classifier.py # PIT indicator color recognition with OpenCV
+│   ├── panorama.py         # camera capture, crop and color pipeline
+│   ├── data/recorded_actions.json # deterministic panorama viewer navigation
 │   ├── schedule.py         # schedule parsing and message builders
 │   ├── storage.py          # SQLite (users, lang, subs, last status)
 │   └── weather.py          # weather, forecast, condition estimate

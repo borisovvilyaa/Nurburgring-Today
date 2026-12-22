@@ -1,0 +1,2027 @@
+[
+    {
+      "type": "mousedown",
+      "time": 0.0,
+      "clientX": 698,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 40.0,
+      "clientX": 704,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 59.1,
+      "clientX": 710,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 72.6,
+      "clientX": 716,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 98.0,
+      "clientX": 723,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 122.8,
+      "clientX": 730,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 156.0,
+      "clientX": 737,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 189.3,
+      "clientX": 744,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 229.3,
+      "clientX": 751,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 259.7,
+      "clientX": 758,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 287.5,
+      "clientX": 764,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 318.1,
+      "clientX": 770,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 358.1,
+      "clientX": 776,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 398.1,
+      "clientX": 782,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 431.5,
+      "clientX": 788,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 456.4,
+      "clientX": 795,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 473.1,
+      "clientX": 801,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 489.9,
+      "clientX": 807,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 506.5,
+      "clientX": 818,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 525.3,
+      "clientX": 825,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 541.2,
+      "clientX": 834,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 556.4,
+      "clientX": 843,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 582.1,
+      "clientX": 852,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 592.3,
+      "clientX": 862,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 617.2,
+      "clientX": 871,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 624.1,
+      "clientX": 878,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 641.8,
+      "clientX": 884,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 664.9,
+      "clientX": 893,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 681.6,
+      "clientX": 899,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 709.4,
+      "clientX": 906,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 726.9,
+      "clientX": 912,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 739.7,
+      "clientX": 919,
+      "clientY": 480,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 759.3,
+      "clientX": 927,
+      "clientY": 481,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 773.2,
+      "clientX": 937,
+      "clientY": 482,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 789.8,
+      "clientX": 947,
+      "clientY": 482,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 809.5,
+      "clientX": 957,
+      "clientY": 483,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 823.3,
+      "clientX": 968,
+      "clientY": 484,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 831.5,
+      "clientX": 974,
+      "clientY": 484,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 839.9,
+      "clientX": 980,
+      "clientY": 485,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 856.5,
+      "clientX": 991,
+      "clientY": 485,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 864.8,
+      "clientX": 1001,
+      "clientY": 486,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 881.6,
+      "clientX": 1010,
+      "clientY": 488,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 899.8,
+      "clientX": 1020,
+      "clientY": 489,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 914.7,
+      "clientX": 1030,
+      "clientY": 491,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 931.5,
+      "clientX": 1039,
+      "clientY": 492,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 948.1,
+      "clientX": 1047,
+      "clientY": 493,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 964.8,
+      "clientX": 1057,
+      "clientY": 494,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 983.3,
+      "clientX": 1069,
+      "clientY": 496,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1001.3,
+      "clientX": 1081,
+      "clientY": 498,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1007.9,
+      "clientX": 1090,
+      "clientY": 499,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1023.1,
+      "clientX": 1108,
+      "clientY": 503,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1031.7,
+      "clientX": 1117,
+      "clientY": 504,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1041.2,
+      "clientX": 1126,
+      "clientY": 507,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1050.4,
+      "clientX": 1135,
+      "clientY": 509,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1064.8,
+      "clientX": 1146,
+      "clientY": 512,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1073.0,
+      "clientX": 1154,
+      "clientY": 514,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1081.4,
+      "clientX": 1161,
+      "clientY": 516,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1089.7,
+      "clientX": 1167,
+      "clientY": 518,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1109.8,
+      "clientX": 1176,
+      "clientY": 520,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mouseup",
+      "time": 1131.4,
+      "clientX": 1179,
+      "clientY": 520,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousedown",
+      "time": 1171.4,
+      "clientX": 30,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1211.4,
+      "clientX": 37,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1228.1,
+      "clientX": 45,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1246.6,
+      "clientX": 53,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1261.6,
+      "clientX": 60,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1278.7,
+      "clientX": 66,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1294.9,
+      "clientX": 72,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1314.5,
+      "clientX": 78,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1330.1,
+      "clientX": 86,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1344.7,
+      "clientX": 94,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1361.5,
+      "clientX": 103,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1380.4,
+      "clientX": 110,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1398.6,
+      "clientX": 117,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1411.7,
+      "clientX": 127,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1430.2,
+      "clientX": 134,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1447.5,
+      "clientX": 144,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1461.5,
+      "clientX": 155,
+      "clientY": 526,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1478.0,
+      "clientX": 170,
+      "clientY": 527,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1486.6,
+      "clientX": 178,
+      "clientY": 528,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1494.7,
+      "clientX": 188,
+      "clientY": 528,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1503.1,
+      "clientX": 200,
+      "clientY": 529,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1511.6,
+      "clientX": 210,
+      "clientY": 530,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1519.8,
+      "clientX": 221,
+      "clientY": 530,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1530.1,
+      "clientX": 232,
+      "clientY": 531,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1536.5,
+      "clientX": 243,
+      "clientY": 532,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1544.8,
+      "clientX": 255,
+      "clientY": 532,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1553.2,
+      "clientX": 267,
+      "clientY": 533,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1563.2,
+      "clientX": 278,
+      "clientY": 534,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1571.0,
+      "clientX": 286,
+      "clientY": 534,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1586.4,
+      "clientX": 305,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1597.1,
+      "clientX": 312,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1605.3,
+      "clientX": 319,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1611.4,
+      "clientX": 327,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1619.7,
+      "clientX": 335,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1636.5,
+      "clientX": 344,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1653.6,
+      "clientX": 352,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mousemove",
+      "time": 1688.8,
+      "clientX": 358,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "mouseup",
+      "time": 1728.8,
+      "clientX": 359,
+      "clientY": 535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1768.8,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.7963809967041016,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1777.4,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.4166152477264404,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1797.6,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -2.4239957332611084,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1801.9,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.276606559753418,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1815.8,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.1107516288757324,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1831.7,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -2.062991142272949,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1839.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.1424360275268555,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1847.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.4527146816253662,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1855.9,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.1514869928359985,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1860.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.5939788818359375,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1868.5,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.5969823598861694,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1879.0,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.327815294265747,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1886.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.380502700805664,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1893.5,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.1228231191635132,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1901.8,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0398023128509521,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1910.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.7297527194023132,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1918.6,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.4840560257434845,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1927.1,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.6191122531890869,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1935.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.5872614979743958,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1943.9,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.24688737094402313,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1951.9,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.7963809967041016,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1960.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.2102975845336914,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1968.5,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0458425283432007,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1977.0,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.4136064052581787,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1985.3,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.409092903137207,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 1993.5,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.5323882102966309,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2001.8,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -2.041996717453003,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2010.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.8759099245071411,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2019.9,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.9672914743423462,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2027.4,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.688845157623291,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2035.3,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.8219847679138184,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2045.0,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0533922910690308,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2051.8,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.3895320892333984,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2061.8,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0924476385116577,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2069.3,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.8888845443725586,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2076.9,
+      "clientX": 430,
+      "clientY": 368,
+      "deltaX": 0,
+      "deltaY": -0.6716189980506897,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2085.2,
+      "clientX": 430,
+      "clientY": 368,
+      "deltaX": 0,
+      "deltaY": -4.230157375335693,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2095.0,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.6788374185562134,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2101.9,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.7240562438964844,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2110.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0173858404159546,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2118.7,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -2.419062614440918,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2127.1,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.655605673789978,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2135.3,
+      "clientX": 430,
+      "clientY": 368,
+      "deltaX": 0,
+      "deltaY": -2.148102045059204,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2143.6,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0171443223953247,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2151.9,
+      "clientX": 430,
+      "clientY": 368,
+      "deltaX": 0,
+      "deltaY": -1.096482276916504,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2160.3,
+      "clientX": 430,
+      "clientY": 368,
+      "deltaX": 0,
+      "deltaY": -1.0105268955230713,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2168.6,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.2730422019958496,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2177.0,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0512111186981201,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2185.4,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.6437339782714844,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2193.8,
+      "clientX": 430,
+      "clientY": 368,
+      "deltaX": 0,
+      "deltaY": -1.9650769233703613,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2202.0,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.3950300216674805,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2210.3,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.5239888429641724,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2218.6,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.176955223083496,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2227.2,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.7177165746688843,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2235.3,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -2.062488317489624,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2243.7,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -1.0019325017929077,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2252.0,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.9521658420562744,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2260.3,
+      "clientX": 430,
+      "clientY": 367,
+      "deltaX": 0,
+      "deltaY": -0.9277822971343994,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2300.3,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.4695930480957031,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2308.6,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.161052703857422,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2316.9,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.7828681468963623,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2327.1,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.9781436920166016,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2333.6,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.2020580768585205,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2341.9,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.809316873550415,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2350.8,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.5007073879241943,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2358.6,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.2316038608551025,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2366.8,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.205871105194092,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2375.1,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -2.0331013202667236,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2383.4,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.8042585849761963,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2391.8,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.9747706651687622,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2400.2,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.9353091716766357,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2408.6,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.695639967918396,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2416.9,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.5586563348770142,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2425.4,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.5326787233352661,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2433.7,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.4082258939743042,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2441.8,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.2752091884613037,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2450.1,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.0887287855148315,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2458.5,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.435865044593811,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2466.8,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.8093097805976868,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2475.1,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.8857486248016357,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2483.4,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.7521538734436035,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2491.8,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.9206039309501648,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2500.0,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.6981049180030823,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2508.5,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.9287124276161194,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2516.8,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.43564659357070923,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2525.1,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.0490922927856445,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2533.4,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.7412337064743042,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2541.7,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.7500648498535156,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2550.1,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.6992892026901245,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2558.4,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.616669237613678,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2566.8,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.31217044591903687,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2575.0,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.6500311493873596,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2583.5,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.3354099988937378,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2593.2,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.9580681324005127,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2602.3,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.7487297058105469,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2608.8,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.6126965284347534,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2616.7,
+      "clientX": 518,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -1.0204800367355347,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2625.1,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.8869572281837463,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2633.5,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.8886815309524536,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2641.7,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.7975878119468689,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2650.1,
+      "clientX": 519,
+      "clientY": 404,
+      "deltaX": 0,
+      "deltaY": -0.2768974006175995,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2690.1,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -0.5780830383300781,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2696.5,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -0.47088366746902466,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2704.9,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.3000990152359009,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2713.4,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.5586085319519043,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2721.6,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.6968499422073364,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2730.1,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.6704424619674683,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2738.5,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.6519949436187744,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2746.8,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.7481118440628052,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2755.1,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -0.8900370597839355,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2766.0,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.6145710945129395,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2771.8,
+      "clientX": 586,
+      "clientY": 410,
+      "deltaX": 0,
+      "deltaY": -1.0614501237869263,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2775.9,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.1242189407348633,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2784.1,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.5862059593200684,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2792.5,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.2728896141052246,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2796.6,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -0.6941182613372803,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2805.0,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.2229160070419312,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2813.3,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.1365107297897339,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2821.7,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.0912548303604126,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2830.0,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.114874243736267,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2838.2,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.0651557445526123,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2846.6,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.0000649690628052,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2855.0,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -0.8927828669548035,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2863.3,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -0.885354220867157,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2871.6,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -1.0341055393218994,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2879.9,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -0.8551275730133057,
+      "button": 0
+    },
+    {
+      "type": "wheel",
+      "time": 2888.2,
+      "clientX": 586,
+      "clientY": 409,
+      "deltaX": 0,
+      "deltaY": -0.7389211654663086,
+      "button": 0
+    }
+  ]

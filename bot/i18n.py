@@ -13,6 +13,7 @@ from bot.config import (
 )
 
 # Stable button keys used internally; labels come from catalogs.
+BTN_TRACK_STATUS = "track_status"
 BTN_TODAY_ALL = "today_all"
 BTN_TODAY_NORD = "today_nord"
 BTN_TODAY_GP = "today_gp"
@@ -26,6 +27,7 @@ BTN_HELP = "help"
 BTN_LANGUAGE = "language"
 
 BUTTON_KEYS: tuple[str, ...] = (
+    BTN_TRACK_STATUS,
     BTN_TODAY_ALL,
     BTN_TODAY_NORD,
     BTN_TODAY_GP,
@@ -52,6 +54,7 @@ TRACK_FOR_BUTTON: dict[str, str] = {
 
 CATALOGS: dict[str, dict[str, str]] = {
     "en": {
+        "btn.track_status": "📹 Live Nordschleife",
         "btn.today_all": "🚦 Today — Both Tracks",
         "btn.today_nord": "🏁 Nordschleife Today",
         "btn.today_gp": "🏎 GP-Strecke Today",
@@ -77,7 +80,7 @@ CATALOGS: dict[str, dict[str, str]] = {
             "/help — show this help message\n"
             "/language — choose EN / RU / UK / DE\n"
             "/broadcast — admin announcements\n\n"
-            "<b>Use the keyboard below to check track status, weather, and notifications.</b>\n\n"
+            "<b>Use the keyboard below for the live camera and PIT color, schedules, weather, and notifications.</b>\n\n"
             "<b>Legend</b>\n"
             "🟢 Open   🟡 Limited/Damp   🔴 Closed/Wet   ⚪ Unknown\n\n"
             "<i>Estimated track condition is a rough guess based on weather, not an official status.</i>\n\n"
@@ -86,6 +89,13 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Made by <b>illiaborysov</b>\n"
             "<i>Data sourced from nuerburgring.de · Built for the track. Made for the Nordschleife.</i>"
         ),
+        "track_status_wait": "📹 Capturing the live Nordschleife camera… this can take 30–50 seconds.",
+        "track_status_failed": "Could not capture the live track camera. Please try again later.",
+        "track_status_caption": "📹 Nordschleife live · PIT {pit_color}",
+        "pit_color_green": "🟢 Green",
+        "pit_color_yellow": "🟡 Yellow",
+        "pit_color_red": "🔴 Red",
+        "pit_color_black": "⚫ Black",
         "please_wait": "⏳ Please wait a moment before the next request.",
         "status_unavailable": "⚪ <b>Status unavailable</b>",
         "schedule_unreachable": "Could not reach the Nürburgring schedule right now. Please try again later.",
@@ -176,6 +186,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "lang_de": "Deutsch",
     },
     "ru": {
+        "btn.track_status": "📹 Камера Nordschleife",
         "btn.today_all": "🚦 Сегодня — Оба трека",
         "btn.today_nord": "🏁 Nordschleife сегодня",
         "btn.today_gp": "🏎 GP-Strecke сегодня",
@@ -200,7 +211,7 @@ CATALOGS: dict[str, dict[str, str]] = {
             "/start — главное меню\n"
             "/help — эта справка\n"
             "/language — язык EN / RU / UK / DE\n\n"
-            "<b>Клавиатура: статус треков, погода и уведомления.</b>\n\n"
+            "<b>Клавиатура: живая камера с цветом PIT, расписание, погода и уведомления.</b>\n\n"
             "<b>Легенда</b>\n"
             "🟢 Открыто   🟡 Ограничено/Влажно   🔴 Закрыто/Мокро   ⚪ Неизвестно\n\n"
             f"{DIVIDER}\n"
@@ -208,6 +219,13 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Сделано <b>illiaborysov</b>\n"
             "<i>Data sourced from nuerburgring.de · Built for the track. Made for the Nordschleife.</i>"
         ),
+        "track_status_wait": "📹 Снимаю живую камеру Nordschleife… это может занять 30–50 секунд.",
+        "track_status_failed": "Не удалось получить изображение трассы. Попробуйте позже.",
+        "track_status_caption": "📹 Nordschleife live · PIT {pit_color}",
+        "pit_color_green": "🟢 Зелёный",
+        "pit_color_yellow": "🟡 Жёлтый",
+        "pit_color_red": "🔴 Красный",
+        "pit_color_black": "⚫ Чёрный",
         "please_wait": "⏳ Подождите немного перед следующим запросом.",
         "status_unavailable": "⚪ <b>Статус недоступен</b>",
         "schedule_unreachable": "Не удалось получить расписание Nürburgring. Попробуйте позже.",
@@ -298,6 +316,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "lang_de": "Deutsch",
     },
     "uk": {
+        "btn.track_status": "📹 Камера Nordschleife",
         "btn.today_all": "🚦 Сьогодні — Обидві траси",
         "btn.today_nord": "🏁 Nordschleife сьогодні",
         "btn.today_gp": "🏎 GP-Strecke сьогодні",
@@ -322,7 +341,7 @@ CATALOGS: dict[str, dict[str, str]] = {
             "/start — головне меню\n"
             "/help — ця довідка\n"
             "/language — мова EN / RU / UK / DE\n\n"
-            "<b>Клавіатура: статус трас, погода та сповіщення.</b>\n\n"
+            "<b>Клавіатура: жива камера з кольором PIT, розклад, погода та сповіщення.</b>\n\n"
             "<b>Легенда</b>\n"
             "🟢 Відкрито   🟡 Обмежено/Волого   🔴 Закрито/Мокро   ⚪ Невідомо\n\n"
             f"{DIVIDER}\n"
@@ -330,6 +349,13 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Зроблено <b>illiaborysov</b>\n"
             "<i>Data sourced from nuerburgring.de · Built for the track. Made for the Nordschleife.</i>"
         ),
+        "track_status_wait": "📹 Знімаю живу камеру Nordschleife… це може тривати 30–50 секунд.",
+        "track_status_failed": "Не вдалося отримати зображення траси. Спробуйте пізніше.",
+        "track_status_caption": "📹 Nordschleife live · PIT {pit_color}",
+        "pit_color_green": "🟢 Зелений",
+        "pit_color_yellow": "🟡 Жовтий",
+        "pit_color_red": "🔴 Червоний",
+        "pit_color_black": "⚫ Чорний",
         "please_wait": "⏳ Зачекайте трохи перед наступним запитом.",
         "status_unavailable": "⚪ <b>Статус недоступний</b>",
         "schedule_unreachable": "Не вдалося отримати розклад Nürburgring. Спробуйте пізніше.",
@@ -420,6 +446,7 @@ CATALOGS: dict[str, dict[str, str]] = {
         "lang_de": "Deutsch",
     },
     "de": {
+        "btn.track_status": "📹 Nordschleife Livebild",
         "btn.today_all": "🚦 Heute — Beide Strecken",
         "btn.today_nord": "🏁 Nordschleife Heute",
         "btn.today_gp": "🏎 GP-Strecke Heute",
@@ -444,7 +471,7 @@ CATALOGS: dict[str, dict[str, str]] = {
             "/start — Hauptmenü\n"
             "/help — diese Hilfe\n"
             "/language — Sprache EN / RU / UK / DE\n\n"
-            "<b>Tastatur: Streckenstatus, Wetter und Benachrichtigungen.</b>\n\n"
+            "<b>Tastatur: Livebild mit PIT-Farbanzeige, Zeitplan, Wetter und Benachrichtigungen.</b>\n\n"
             "<b>Legende</b>\n"
             "🟢 Offen   🟡 Eingeschränkt/Feucht   🔴 Geschlossen/Nass   ⚪ Unbekannt\n\n"
             f"{DIVIDER}\n"
@@ -452,6 +479,13 @@ CATALOGS: dict[str, dict[str, str]] = {
             "Made by <b>illiaborysov</b>\n"
             "<i>Data sourced from nuerburgring.de · Built for the track. Made for the Nordschleife.</i>"
         ),
+        "track_status_wait": "📹 Nordschleife-Livebild wird aufgenommen… das kann 30–50 Sekunden dauern.",
+        "track_status_failed": "Das Livebild der Strecke konnte nicht aufgenommen werden. Bitte später erneut versuchen.",
+        "track_status_caption": "📹 Nordschleife live · PIT {pit_color}",
+        "pit_color_green": "🟢 Grün",
+        "pit_color_yellow": "🟡 Gelb",
+        "pit_color_red": "🔴 Rot",
+        "pit_color_black": "⚫ Schwarz",
         "please_wait": "⏳ Bitte warte kurz vor der nächsten Anfrage.",
         "status_unavailable": "⚪ <b>Status nicht verfügbar</b>",
         "schedule_unreachable": "Nürburgring-Zeitplan derzeit nicht erreichbar. Bitte später erneut versuchen.",
