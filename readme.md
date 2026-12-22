@@ -1,39 +1,74 @@
-# Nürburgring Today Bot
+# Nürburgring Today
 
-A Telegram bot for live Nürburgring track status (**Nordschleife** and **GP-Strecke**), weather, and open/closed notifications. UI languages: EN / RU / UK / DE.
+**Python · aiogram · HTTPX · SQLite · Telegram**
 
-## Features
+A driver planning a trip to the Nürburgring can check both circuits in one Telegram message, look ahead seven days and subscribe to opening changes for just one track. The bot supports English, German, Ukrainian and Russian.
 
-- Today status (both tracks or each separately), 7-day schedule, next open day
-- Weather at Nürburg with estimated track condition (dry / damp / wet) and a 3h forecast
-- Subscriptions with automatic alerts on status change (open / closed)
-- Reply keyboard localized to the user’s language
-- Rate limiting and per-user provisioning in SQLite
-- In-memory TTL cache: schedule 90s, weather 24h, forecast 3h
-- Optional Prometheus `/metrics` endpoint
-- Admin `/broadcast` command
-- **Polling** (default) and **webhook** modes
+[Offline preview](#offline-preview) · [Run the bot](#quick-start) · [Configuration](#environment-variables) · [Tests](#tests)
 
-Estimated track condition is a weather heuristic, not an official track status.
+## Offline preview
+
+This example uses [recorded test inputs](tests/fixtures) for 9 August 2026. The weather-based surface estimate is unofficial. Check the circuit’s own notices before travelling.
+
+```text
+🏁 Nürburgring
+📅 Sunday, 09 August 2026
+━━━━━━━━━━━━━━━━━━━
+🟢 Nordschleife: OPEN
+   🕒 09:00–19:00
+🔴 GP-Strecke: CLOSED
+━━━━━━━━━━━━━━━━━━━
+Weather
+☁️ 18°C, broken clouds
+💧 Humidity 72%   💨 Wind 3.2 m/s
+🛣 Track condition (estimate): 🟢 DRY
+━━━━━━━━━━━━━━━━━━━
+🔄 Last checked: 12:00
+```
+
+Try the same reply in German. The [preview script](preview.py) calls the bot’s message builder with a fixed clock. It needs no credentials and makes no network requests.
+
+```bash
+git clone https://github.com/borisovvilyaa/Nurburgring-Today.git
+cd Nurburgring-Today
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python preview.py de
+```
+
+Use `en`, `de`, `uk` or `ru` to switch languages.
+
+## How alerts work
+
+```mermaid
+flowchart LR
+  A[Schedule feed] --> B[Parse each circuit in Berlin time]
+  B --> C{Saved state?}
+  C -->|First reading| D[Store baseline in SQLite]
+  C -->|Unchanged| E[Skip notification]
+  C -->|Changed| F[Save state and notify subscribers]
+```
+
+The [notification loop](bot/notify.py) compares the opening flag, status text and opening periods. A change from 09:00–19:00 to 09:00–17:00 can trigger an alert even if the track is still open. Missing schedule data skips the check. [SQLite](bot/storage.py) keeps subscriptions and the last known state across restarts.
+
+The [HTTP client](bot/http_fetch.py) caches schedule data for 90 seconds, current weather for 24 hours and forecasts for three hours. The bot also supports per-user rate limiting, optional Prometheus metrics and administrator broadcasts.
 
 ## Quick start
 
+After installing the dependencies above, copy the configuration template.
+
 ```bash
-git clone git@github.com:borisovvilyaa/Nurburgring-Today.git
-cd Nurburgring-Today
-python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Set at least `BOT_TOKEN` in `.env` (from [@BotFather](https://t.me/BotFather)), then:
+Set `BOT_TOKEN` from [@BotFather](https://t.me/BotFather) and supply a `RING_PROXY_URL` that returns JSON matching the [schedule fixture](tests/fixtures/ring_schedule.json). The proxy is hosted separately. Weather is optional.
 
 ```bash
 python main.py
 ```
 
-You should see polling start in the logs. No public URL is required.
+Polling is the default and needs no public webhook URL.
 
 ## Commands & menu
 
@@ -52,7 +87,7 @@ You should see polling start in the logs. No public URL is required.
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
 | `BOT_TOKEN` | yes | — | Telegram Bot API token |
-| `RING_PROXY_URL` | no | Cloud Run proxy in `bot/config.py` | Schedule JSON source |
+| `RING_PROXY_URL` | for schedule data | unset | Schedule JSON source |
 | `OPENWEATHER_API_KEY` | no* | empty | Weather disabled if unset |
 | `ADMIN_CHAT_IDS` | for broadcast | empty | Comma-separated chat IDs |
 | `BOT_MODE` | no | `polling` | `polling` or `webhook` |
@@ -72,6 +107,7 @@ Minimal `.env` example:
 
 ```env
 BOT_TOKEN=your_telegram_bot_token_here
+RING_PROXY_URL=https://your-proxy.example/schedule
 OPENWEATHER_API_KEY=your_openweather_api_key_here
 ADMIN_CHAT_IDS=123456789
 LOG_LEVEL=INFO
@@ -98,7 +134,7 @@ The webhook is registered at `${WEBHOOK_URL}${WEBHOOK_PATH}`. In webhook mode, `
 ## Tests
 
 ```bash
-pytest
+python -m pytest -q
 ```
 
 Schedule and weather fixtures live under `tests/fixtures/`.
@@ -134,19 +170,6 @@ Schedule and weather fixtures live under `tests/fixtures/`.
 - Schedule comes from `RING_PROXY_URL` (proxy over Nürburgring data); weather from [OpenWeather](https://openweathermap.org/).
 - Schedule timezone: `Europe/Berlin`.
 - Suitable for a VPS, Fly.io with a volume, or similar long-running hosts with durable storage.
-
-## Dependencies
-
-```
-aiogram==3.13.1
-httpx==0.27.2
-python-dotenv==1.0.1
-aiosqlite==0.20.0
-pytest==8.3.4
-pytest-asyncio==0.24.0
-```
-
-`aiohttp` is pulled in transitively via aiogram (webhook + metrics server).
 
 ## Security
 
